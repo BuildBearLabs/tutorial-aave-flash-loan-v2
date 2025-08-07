@@ -18,7 +18,7 @@ async function main() {
 
   // Setup provider and wallet
   const provider = new ethers.providers.JsonRpcProvider(
-    process.env.RPC_ENDPOINT
+    `https://rpc.buildbear.io/${process.env.BUILDBEAR_SANDBOX_ID}`
   );
   const privateKey = process.env.PRIVATE_KEY;
   const wallet = new hre.ethers.Wallet(privateKey, provider);
@@ -75,7 +75,7 @@ async function main() {
   console.log("Remaining USDC withdrawn successfully");
 }
 
-main().catch((error) => {
+main().catch(error => {
   console.error(error);
   process.exitCode = 1;
 });

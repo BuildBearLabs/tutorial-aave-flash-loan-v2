@@ -1,14 +1,14 @@
 const hre = require("hardhat");
 require("dotenv").config();
-const path = require('path');
-const fs = require('fs');
+const path = require("path");
+const fs = require("fs");
 
 async function main() {
   // Read deployed contract addresses from JSON file
   const deployedContracts = JSON.parse(
     fs.readFileSync(
-      path.join(__dirname, '..', 'deployed-contracts.json'),
-      'utf8'
+      path.join(__dirname, "..", "deployed-contracts.json"),
+      "utf8"
     )
   );
 
@@ -19,7 +19,7 @@ async function main() {
   const flashLoanContractAddress = deployedContracts.flashLoanArbitrage; // Read from deployed-contracts.json
 
   const provider = new ethers.providers.JsonRpcProvider(
-    process.env.RPC_ENDPOINT
+    `https://rpc.buildbear.io/${process.env.BUILDBEAR_SANDBOX_ID}`
   );
   const privateKey = process.env.PRIVATE_KEY;
   const wallet = new hre.ethers.Wallet(privateKey, provider);
@@ -122,7 +122,7 @@ async function main() {
   console.log("Withdrawn USDC profit");
 }
 
-main().catch((error) => {
+main().catch(error => {
   console.error(error);
   process.exitCode = 1;
 });

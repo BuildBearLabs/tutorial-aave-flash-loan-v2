@@ -1,31 +1,41 @@
-# Sample Hardhat Project
+# Setting Up the Project
 
-This project demonstrates a basic Hardhat use case. It comes with a sample contract, a test for that contract, and a script that deploys that contract.
-
-Try running some of the following tasks:
+## Clone the Repo and Install Dependencies
 
 ```shell
-npx hardhat help
-npx hardhat test
-REPORT_GAS=true npx hardhat test
-npx hardhat node
-npx hardhat run deploy/deploy.js
+git clone https://github.com/BuildBearLabs/tutorial-aave-flash-loan-v2.git
+cd tutorial-aave-flash-loan-v2
+cp .env.example .env
+npm i
+npx hardhat
 ```
 
-## Running Deploy Script on BuildBear Network
+## Contracts Deployment & Txs
+
+Before you run the scripts:
+
+1.  Make sure you have enough Native tokens in your EOA to cover gas
+2.  Fill the env variables with:
+    - `PRIVATE_KEY`: You can use your unlocked account mnemonic and receive a private-key for it using: - `cast wallet private-key "MNEMONIC"`
+    - `BUILDBEAR_SANDBOX_ID`: Fill in your Sandbox ID for etherscan verification on BuildBear after contracts deployment
+      - Your RPC Endpoint should look something like `https://rpc.buildbear.io/BUILDBEAR_SANDBOX_ID`
+    - `SANDBOX_CHAIN_ID`: Fill in the chain id for the sandbox created
+3.  Make sure you have at least `1000000` or more of DAI and USDC
+
+### Deploying & Verifying Contracts on BuildBear
 
 ```bash
-npx hardhat run deploy/deploy.js --network buildbear
+make deploy
 ```
 
-## Running Flashloan Script on BuildBear Network
+### Running Flashloan Script on BuildBear Network
 
 ```bash
-npx hardhat run scripts/flashloan.js --network buildbear
+make flashloan
 ```
 
-## Running Flashloan Arbitrage Script on BuildBear Network
+### Running Flashloan Arbitrage Script on BuildBear Network
 
 ```bash
-npx hardhat run scripts/flashloanArb.js --network buildbear
+make arbitrage
 ```

@@ -1,12 +1,12 @@
-require("@nomicfoundation/hardhat-toolbox");
+require(`@nomicfoundation/hardhat-toolbox`);
 // require("dotenv").config();
-require("dotenv").config({ path: "../.env" });
+require("dotenv").config({ path: "./.env" });
 /** @type import('hardhat/config').HardhatUserConfig */
 module.exports = {
   solidity: "0.6.12",
   networks: {
     buildbear: {
-      url: process.env.RPC_ENDPOINT,
+      url: `https://rpc.buildbear.io/${process.env.BUILDBEAR_SANDBOX_ID}`,
       accounts: [process.env.PRIVATE_KEY],
     },
   },
@@ -15,12 +15,10 @@ module.exports = {
     apiKey: "verifyContract",
     customChains: [
       {
-        chainId: 1,
+        chainId: +process.env.SANDBOX_CHAIN_ID,
         urls: {
-          apiURL:
-            "https://rpc.test.buildbear.io/verify/etherscan/selected-katebishop-e97a5cb0",
-          browserURL:
-            "https://explorer.test.buildbear.io/selected-katebishop-e97a5cb0",
+          apiURL: `https://rpc.buildbear.io/verify/etherscan/${process.env.BUILDBEAR_SANDBOX_ID}`,
+          browserURL: `https://explorer.buildbear.io/${process.env.BUILDBEAR_SANDBOX_ID}`,
         },
       },
     ],
